@@ -62,12 +62,14 @@ config :esbuild,
   ]
 
 config :dart_sass,
-  version: "1.72.0",
+  version: "1.97.3",
   default: [
     args: ~w(
       scss/app.scss:../priv/static/assets/app.css
       scss/kits.scss:../priv/static/assets/kits.css
       --load-path=node_modules
+      --quiet-deps
+      --silence-deprecation=import
     ),
     cd: Path.expand("../assets", __DIR__)
   ]
