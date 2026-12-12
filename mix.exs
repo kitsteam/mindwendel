@@ -71,6 +71,7 @@ defmodule Mindwendel.MixProject do
       {:postgrex, "0.22.4"},
       {:sobelow, "0.14.1", only: [:dev, :test], runtime: false},
       {:credo, "1.7.19", only: [:dev, :test], runtime: false},
+      {:sbom, "0.12.1", only: :dev, runtime: false},
       {:excoveralls, "~> 0.18", only: :test},
       {:telemetry_metrics, "1.1.0"},
       {:telemetry_poller, "1.3.0"},
@@ -99,7 +100,7 @@ defmodule Mindwendel.MixProject do
     [
       "ecto.reset": ["ecto.drop", "ecto.setup"],
       "ecto.setup": ["ecto.create", "ecto.migrate", "run priv/repo/seeds.exs"],
-      setup: ["deps.get", "ecto.setup", "cmd npm install --prefix assets"],
+      setup: ["deps.get", "ecto.setup", "cmd --cd assets pnpm install --frozen-lockfile"],
       test: ["ecto.create --quiet", "ecto.migrate --quiet", "test"],
       "assets.deploy": [
         # run sass first, since we'll compile our scss files to css, and include this in esbuild:
